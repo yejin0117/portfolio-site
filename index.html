@@ -197,6 +197,12 @@ dialog::backdrop{background:rgba(17,17,17,.55)}
 
 /* reflection */
 .quote{font:italic 400 clamp(28px,4.2vw,48px)/1.3 "Cormorant Garamond","Gowun Batang",serif;max-width:24ch;margin:0 0 56px;text-wrap:balance}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px);border-top:1px solid var(--line);padding-top:36px}
+.three .rn{font:400 18px "Cormorant Garamond",serif;color:var(--sub)}
+.three h4{font:400 26px/1.3 "Gowun Batang",serif;margin:6px 0 20px}
+.three blockquote{margin:0 0 20px;padding-left:16px;border-left:2px solid #C6E63A;font:italic 400 clamp(20px,1.9vw,24px)/1.45 "Cormorant Garamond","Gowun Batang",serif;color:var(--ink)}
+.three p{margin:0;color:var(--sub);font-size:15.5px;line-height:1.85}
+@media(max-width:860px){.three{grid-template-columns:minmax(0,1fr);gap:44px}}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,5vw,72px);border-top:1px solid var(--line);padding-top:32px}
 .two h4{font:400 24px "Cormorant Garamond",serif;margin:0 0 10px}
 .two p{margin:0;color:var(--sub)}
@@ -330,12 +336,11 @@ footer a{color:var(--ink)}
 <section class="band" id="reflection">
   <div class="wrap">
     <h2 class="rv">Reflection</h2>
-    <p class="quote rv">“모델을 돌리는 것보다, 그 결과를 믿어도 되는지 확인하는 법을 배운 학기.”</p>
-    <div class="two rv">
-      <div><h4>잘한 점</h4><p>분석에서 멈추지 않고 결과를 직접 써볼 수 있는 웹사이트로 만들었고, AI가 낸 답을 원본 데이터와 비교해 검증하는 습관을 들였습니다.</p></div>
-      <div><h4>앞으로 해보고 싶은 것</h4><p>풀어읽기의 Gemini API를 직접 학습시킨 모델로 바꾸고, 시선 추적으로 읽다 막히는 부분을 찾는 기능을 구현하고 싶습니다.</p></div>
+    <div class="three rv">
+      <div><span class="rn">(01)</span><h4>할 수 있게 된 것</h4><blockquote>“사람들이 필요로하는 서비스를 데이터에서 찾을 수 있다”</blockquote><p>대부분의 사람들이 생성형ai를 통해 업무를 처리하거나 창작활동을 하는 요즘 이를 잘 활용하려면 인공지능이란 무엇인지 공부하는 것이 먼저라고 생각해서 수업을 듣게 되었다. 인공지능의 역사와 이론 뿐만 아니라 수업을 통해 데이터를 분석하는 방법을 알 수 있게 되었다. 또한 데이터 분석을 통해 필요한 서비스 등을 생성형ai를 제작하며 사람들이 필요로하는 서비스를 데이터에서 찾을 수 있다는 점을 배울 수 있었다.</p></div>
+      <div><span class="rn">(02)</span><h4>기억에 남는 과제</h4><blockquote>“인공지능에 데이터분석이 중요하다”</blockquote><p>알고리즘을 코드로 구현하는 것이 가장 어려웠다. 처음 듣는 인공지능 수업이다보니 이론을 이해하기도 어려웠는데 코드까지 구현해야한다는 것이 처음엔 쉽지 않았다. 데이터 분석 과제들이 기억에 남는다. 데이터 분석 과제를 대부분 사이트로 제작하는 과제가 많았기도 했고, 인공지능에 데이터분석이 중요하다고 생각하게 되었다.</p></div>
+      <div><span class="rn">(03)</span><h4>AI를 쓰며 바뀐 생각</h4><blockquote>“나는 과연 AI를 나의 발전을 위해 사용하는지 혹은 퇴보하고 있는지”</blockquote><p>AI를 사용한다는 것이 참 편리하다는 것을 다시 한 번 느꼈다. 내가 원하는 결과물을 내가 두서없이 적더라도 AI는 이를 찰떡같이 알아듣고 만들어준다. 물론 내가 바라던 결과물을 만들려면 AI와 수차례 이야기하고 수정을 해야한다. 현재에는 프롬프트를 잘 쓰면 빠른 시간안에 결과물을 만들 수 있다고 하지만 내 생각엔 좋은 프롬프트를 작성하는 방법을 사람들이 배우는 것보다 AI가 우리 말을 더 잘 해석할 수 있게 될 듯하다. AI를 보조 도구로 쓰라고 하지만, 사실 우리는 AI를 비서로 사용하는지 한 번 더 생각하게 된 수업이었다. 편리하다고 생각했던 AI였지만 나는 과연 AI를 나의 발전을 위해 사용하는지 혹은 퇴보하고 있는지에 대해 좀더 경각심을 가지게 되었다.</p></div>
     </div>
-    <p class="note">예시 문구입니다. 본인의 회고로 바꿔 주세요.</p>
   </div>
 </section>
 
