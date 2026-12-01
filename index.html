@@ -138,7 +138,9 @@ button.chip:hover{background:var(--lime);border-color:var(--lime);color:#111}
 .thumb.pic .cp{z-index:1;color:#fff}
 .card:hover .thumb.pic img{transform:scale(1.04)}
 .pics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin:0 0 28px}
-.pics img,.pics video{display:block;width:100%;max-height:420px;object-fit:contain;background:var(--card);border:1px solid var(--line)}
+.pics img,.pics video{display:block;width:100%;object-fit:contain;background:var(--card);border:1px solid var(--line)}
+.pics img{aspect-ratio:16/10;height:auto}
+.pics video{max-height:420px}
 .pics video{grid-column:1/-1;background:#000}
 .pic{display:block;cursor:zoom-in}
 .fh{font:400 22px "Cormorant Garamond","Gowun Batang",serif;margin:0 0 10px}
@@ -311,7 +313,7 @@ footer a{color:var(--ink)}
     <details class="prompts rv">
       <summary>＋ Prompt Log — 제작에 사용한 요청 기록</summary>
       <ol>
-        <li>에디토리얼 매거진 스타일 사진작가 포트폴리오 레퍼런스를 개발자 포트폴리오에 맞게 바꾸는 프롬프트 작성</li>
+        <li>레퍼런스 사이트를 개발자 포트폴리오에 맞게 바꾸는 프롬프트 작성</li>
         <li>메인 화면을 장식 세리프 문구 + 라임색 빛 번짐 레퍼런스로 변경, 한 학기 학습 포트폴리오 구조로 재구성</li>
         <li>메인 문구를 "2026 / 인공지능개론 포트폴리오 / 소프트웨어학과 2024E7447 송예진"으로 지정, 제목에 마우스를 올리면 빛이 따라오도록 요청</li>
         <li>포트폴리오에 넣을 과제 목록 정리 및 결과물 링크 확인</li>
