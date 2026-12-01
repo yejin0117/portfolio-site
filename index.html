@@ -78,6 +78,17 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .stats div{padding:22px 0 0}
 .stats b{display:block;font:400 clamp(40px,5vw,56px)/1 "Cormorant Garamond",serif}
 .stats span{font-size:13px;color:var(--sub)}
+.statBtn{display:block;width:100%;text-align:left;padding:0;cursor:pointer}
+.statBtn i{display:inline-block;font-style:normal;margin-left:4px;transition:transform .3s}
+.statBtn[aria-expanded=true] i{transform:rotate(45deg)}
+.statBtn:hover b,.statBtn[aria-expanded=true] b{color:#9DBF00}
+.siteList{list-style:none;margin:18px 0 0;padding:0;border-top:1px solid var(--line)}
+.siteList a{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;min-height:52px;padding:10px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.siteList span{font-size:13px;color:var(--sub)}
+.siteList b{font-weight:400}
+.siteList em{font-style:normal;font-size:13px;color:var(--sub);overflow-wrap:anywhere}
+.siteList a:hover b{text-decoration:underline}
+@media(max-width:600px){.siteList a{grid-template-columns:52px minmax(0,1fr)}.siteList em{grid-column:2}}
 
 /* journey */
 .acc{border-top:1px solid var(--line)}
@@ -107,8 +118,8 @@ button.chip:hover{background:var(--lime);border-color:var(--lime);color:#111}
 .weeks button[aria-pressed=true] small{color:inherit}
 .weeks button:disabled{opacity:.3;cursor:default}
 .wk{display:grid;grid-template-columns:220px minmax(0,1fr);gap:clamp(20px,3vw,40px);border-top:1px solid var(--line);padding:36px 0 52px}
-.wkT b{display:block;font:400 clamp(48px,6vw,72px)/.9 "Cormorant Garamond",serif}
-.wkT span{font-size:13px;color:var(--sub)}
+.wkT b{display:block;font:400 clamp(48px,6vw,72px)/1.1 "Cormorant Garamond",serif}
+.wkT span{display:block;margin-top:6px;font-size:13px;color:var(--sub)}
 .tasks{margin:18px 0 0;padding-left:1.2em;font-size:13px;line-height:1.6;color:var(--sub)}
 .tasks li{margin-bottom:6px}
 .empty{color:var(--sub);padding:24px 0}
@@ -160,6 +171,7 @@ dialog::backdrop{background:rgba(17,17,17,.55)}
 .mod dt{font-size:13px;color:var(--sub)}
 .mod dd{margin:0}
 .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.links.top{margin:0 0 32px}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border:1px solid var(--ink);border-radius:999px;text-decoration:none;font-size:14px;transition:.3s}
 .btn:hover{background:var(--lime);border-color:var(--lime);color:#111}
 
@@ -198,7 +210,7 @@ footer a{color:var(--ink)}
 .rv{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s ease}
 .rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){html{scroll-snap-type:y proximity}.rv{opacity:1;transform:none;transition:none}.glow i,.scrollHint em{animation:none}html{scroll-behavior:auto}}
-@media(max-width:860px){.wk{grid-template-columns:minmax(0,1fr)}.tasks{margin-top:10px}.wkT b{display:inline;margin-right:8px}.about,.crow{grid-template-columns:minmax(0,1fr)}.cols,.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.wk{grid-template-columns:minmax(0,1fr)}.tasks{margin-top:10px}.wkT b{display:inline;margin-right:8px}.wkT span{display:inline;margin-top:0}.about,.crow{grid-template-columns:minmax(0,1fr)}.cols,.two{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.acc summary{grid-template-columns:44px minmax(0,1fr) 44px}.acc .body{padding:0 0 24px 56px}.mod dl div{grid-template-columns:minmax(0,1fr);gap:4px}.star{right:-8px;width:48px;height:48px}.stats b{font-size:36px}}
 </style>
 </head>
@@ -255,8 +267,14 @@ footer a{color:var(--ink)}
       <div class="stats">
         <div><b>22</b><span>결과물 (11주)</span></div>
         <div><b>12</b><span>다뤄 본 알고리즘·기법</span></div>
-        <div><b>4</b><span>배포한 결과 웹사이트</span></div>
+        <div><button class="statBtn" id="siteBtn" aria-expanded="false" aria-controls="siteList"><b>4</b><span>배포한 결과 웹사이트 <i aria-hidden="true">＋</i></span></button></div>
       </div>
+      <ul class="siteList" id="siteList" hidden>
+        <li><a href="https://ddareungi-liard.vercel.app/" target="_blank" rel="noopener"><span>9주차</span><b>날씨와 따릉이 데이터 분석</b><em>ddareungi-liard.vercel.app ↗</em></a></li>
+        <li><a href="https://breastcancerreport.vercel.app/" target="_blank" rel="noopener"><span>11주차</span><b>유방암 진단 보조 시스템</b><em>breastcancerreport.vercel.app ↗</em></a></li>
+        <li><a href="https://easy-read-korea.vercel.app/" target="_blank" rel="noopener"><span>12주차</span><b>풀어읽기</b><em>easy-read-korea.vercel.app ↗</em></a></li>
+        <li><a href="https://customersegmentationreport.vercel.app/" target="_blank" rel="noopener"><span>13주차</span><b>이커머스 고객 세분화</b><em>customersegmentationreport.vercel.app ↗</em></a></li>
+      </ul>
     </div>
   </div>
 </section>
@@ -426,13 +444,15 @@ const openA=id=>{
   const vid=fl.filter(f=>f[1].endsWith(".mp4")).map(f=>`<video controls preload="metadata" src="${esc(f[1])}"></video>`).join("");
   const size=b=>b>=1048576?(b/1048576).toFixed(1)+"MB":Math.max(1,Math.round(b/1024))+"KB";
   const files=fl.map(f=>{const ext=f[1].split(".").pop().toUpperCase();const view=["PDF","PY","JPG","MP4"].includes(ext);return `<li><span class="ext">${ext}</span><span class="fn"><b>${esc(f[0])}</b><small>${esc(f[2])} · ${size(f[3])}</small></span><span class="fa">${view?`<a class="mini" href="${esc(f[1])}" target="_blank" rel="noopener">보기</a>`:""}<a class="mini dl" href="${esc(f[1])}" download="${esc(f[2])}">다운로드</a></span></li>`}).join("");
-  $("#mod").innerHTML=`<button class="x" id="dlgX" aria-label="닫기">×</button><div class="meta"><span>${a.week?a.week+"주차":"2026 2학기"}</span><span>·</span><span>${esc(a.type)} 과제</span><span>·</span><span>${esc(a.concept)}</span></div><h3 id="dlgTitle">${esc(a.title)}</h3><p class="st">${esc(a.sub)}</p>${pics||vid?`<div class="pics">${vid}${pics}</div>`:""}${files?`<h4 class="fh">제출한 파일</h4><ul class="files">${files}</ul>`:""}<dl><div><dt>요약</dt><dd>${esc(a.summary)}</dd></div>${a.members?`<div><dt>팀원</dt><dd>${esc(a.members)}</dd></div>`:""}${rows.filter(r=>a[r[0]]).map(r=>`<div><dt>${r[1]}</dt><dd>${esc(a[r[0]])}</dd></div>`).join("")}<div><dt>사용 기술</dt><dd>${a.tags.map(t=>`<span class="chip">${esc(t)}</span>`).join("")}</dd></div></dl>${links?`<div class="links">${links}</div>`:""}`;
+  $("#mod").innerHTML=`<button class="x" id="dlgX" aria-label="닫기">×</button><div class="meta"><span>${a.week?a.week+"주차":"2026 2학기"}</span><span>·</span><span>${esc(a.type)} 과제</span><span>·</span><span>${esc(a.concept)}</span></div><h3 id="dlgTitle">${esc(a.title)}</h3><p class="st">${esc(a.sub)}</p>${pics||vid?`<div class="pics">${vid}${pics}</div>`:""}${links?`<div class="links top">${links}</div>`:""}${files?`<h4 class="fh">제출한 파일</h4><ul class="files">${files}</ul>`:""}<dl><div><dt>요약</dt><dd>${esc(a.summary)}</dd></div>${a.members?`<div><dt>팀원</dt><dd>${esc(a.members)}</dd></div>`:""}${rows.filter(r=>a[r[0]]).map(r=>`<div><dt>${r[1]}</dt><dd>${esc(a[r[0]])}</dd></div>`).join("")}<div><dt>사용 기술</dt><dd>${a.tags.map(t=>`<span class="chip">${esc(t)}</span>`).join("")}</dd></div></dl>`;
   if(dlg.showModal)dlg.showModal();else dlg.setAttribute("open","");
   $("#dlgX").addEventListener("click",()=>dlg.close());
 };
 document.addEventListener("click",e=>{const t=e.target.closest("[data-open]");if(t)openA(t.dataset.open)});
 dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
 
+const sb=$("#siteBtn"),sl=$("#siteList");
+sb.addEventListener("click",()=>{const o=sb.getAttribute("aria-expanded")!=="true";sb.setAttribute("aria-expanded",o);sl.hidden=!o});
 const menu=$("#menu"),ob=$("#openMenu");
 const setMenu=o=>{menu.classList.toggle("open",o);ob.setAttribute("aria-expanded",o);if(o)$("#closeMenu").focus()};
 ob.addEventListener("click",()=>setMenu(true));
