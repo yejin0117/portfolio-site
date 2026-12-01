@@ -138,7 +138,9 @@ button.chip:hover{background:var(--lime);border-color:var(--lime);color:#111}
 .thumb.pic .cp{z-index:1;color:#fff}
 .card:hover .thumb.pic img{transform:scale(1.04)}
 .pics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin:0 0 28px}
-.pics img,.pics video{display:block;width:100%;max-height:420px;object-fit:contain;background:var(--card);border:1px solid var(--line)}
+.pics img,.pics video{display:block;width:100%;object-fit:contain;background:var(--card);border:1px solid var(--line)}
+.pics img{aspect-ratio:16/10;height:auto}
+.pics video{max-height:420px}
 .pics video{grid-column:1/-1;background:#000}
 .pic{display:block;cursor:zoom-in}
 .fh{font:400 22px "Cormorant Garamond","Gowun Batang",serif;margin:0 0 10px}
