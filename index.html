@@ -190,6 +190,12 @@ dialog::backdrop{background:rgba(17,17,17,.55)}
 .cols p,.cols li{color:#c9c5bd;margin:0}
 .cols ol{margin:0;padding-left:1.2em}
 .final .btn{border-color:var(--darkink)}
+.fshot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:0 0 40px;text-decoration:none}
+.fshot img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:10px;border:1px solid #333;transition:transform .4s}
+.fshot:hover img{transform:translateY(-4px)}
+.fbtns{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+@media(max-width:860px){.fshot{grid-template-columns:minmax(0,1fr)}.cols{grid-template-columns:minmax(0,1fr)}}
+
 .prompts{margin-top:28px;border-top:1px solid #333}
 .prompts summary{cursor:pointer;min-height:56px;display:flex;align-items:center;font-size:15px}
 .prompts ol{color:#c9c5bd;font-size:14.5px;padding-left:1.4em}
@@ -311,15 +317,17 @@ footer a{color:var(--ink)}
 <section class="band final" id="final">
   <div class="wrap">
     <h2 class="rv">Final Project</h2>
-    <div class="lbl rv">15주차 · Making of This Portfolio</div>
-    <div class="name rv">인공지능개론 학습 포트폴리오</div>
+    <div class="lbl rv">15주차 · 기말 프로젝트</div>
+    <div class="name rv">잠실 2027 직관 안전 가이드</div>
+    <a class="fshot rv" href="https://jamsil-web.vercel.app/" target="_blank" rel="noopener"><img src="img/final-jamsil-home.jpg" alt="잠실 2027 직관 안전 가이드 홈 화면" loading="lazy"><img src="img/final-jamsil-fan.jpg" alt="관람객용 직관 안전 가이드 화면" loading="lazy"></a>
     <div class="cols rv">
-      <div><h4>기획</h4><p>한 학기 동안 수행한 11주 동안의 결과물 22개를 주차 순서대로 연결해, 수업을 어떻게 소화했는지 한눈에 보이는 사이트를 목표로 했습니다.</p></div>
-      <div><h4>제작 과정</h4><ol><li>디자인 레퍼런스 선정</li><li>AI에 넣을 프롬프트 설계</li><li>사이트 생성</li><li>섹션별 수정 반복</li></ol></div>
-      <div><h4>사용 도구</h4><p>Claude · HTML · CSS · JavaScript · GitHub · Vercel</p></div>
+      <div><h4>문제</h4><p>2027년부터 LG·두산은 18,000석 잠실 주경기장을 쓰고, 진출입로는 봉은사·신천중 방면 두 갈래뿐입니다. 수요는 늘어 2026 시즌 85% 경기가 18,000명을 넘었습니다.</p></div>
+      <div><h4>방법</h4><ol><li>관중·순위·공휴일 데이터로 만석·매진 예측 (로지스틱 회귀 등 5개 알고리즘 비교)</li><li>4개 역 시간대별 승하차로 경기일 지하철 혼잡 분석 (선형회귀)</li><li>출입로·역 배분 시나리오로 퇴장 소요시간과 증편 규모 계산</li></ol></div>
+      <div><h4>결과</h4><p>'3층 개방 검토' 등급 39경기 중 38경기가 실제 매진(정밀도 97%). 평일 경기 후 21~22시 지하철 승차 약 5,400명 증가. 관람객용 안전 가이드와 운영자용 대응 계획 웹으로 구현했습니다.</p></div>
     </div>
+    <div class="fbtns rv"><a class="btn" href="https://jamsil-web.vercel.app/" target="_blank" rel="noopener">사이트 보기 ↗</a><a class="btn" href="files/final-report-jamsil.docx" download>보고서 (Word)</a><a class="btn" href="https://github.com/yejin0117/jamsil-web" target="_blank" rel="noopener">GitHub ↗</a></div>
     <details class="prompts rv">
-      <summary>＋ Prompt Log — 제작에 사용한 요청 기록</summary>
+      <summary>＋ Making of This Portfolio — 포트폴리오 제작에 사용한 요청 기록</summary>
       <ol>
         <li>레퍼런스 사이트를 개발자 포트폴리오에 맞게 바꾸는 프롬프트 작성</li>
         <li>메인 화면을 장식 세리프 문구 + 라임색 빛 번짐 레퍼런스로 변경, 한 학기 학습 포트폴리오 구조로 재구성</li>
