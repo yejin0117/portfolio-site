@@ -441,7 +441,7 @@ const byId=id=>A.find(a=>a.id===id);
 $("#acc").innerHTML=J.map((j,i)=>`<details><summary><span class="n">(${String(i+1).padStart(2,"0")})</span><span class="t">${esc(j[0])}</span><span class="plus" aria-hidden="true"></span></summary><div class="body"><p>${esc(j[1])}</p>${j[2].map(id=>`<button class="chip" data-open="${id}">${esc(byId(id).title)} →</button>`).join("")}</div></details>`).join("");
 
 const W=Array.from({length:15},(_,i)=>i+1);
-const NONE=[7,8];
+const NONE=[7,8,14];
 const has=w=>NONE.includes(w)||A.some(a=>w==="tbd"?!a.week:a.week===w);
 let cur="all";
 const card=a=>`<button class="card rv in" data-open="${a.id}" aria-label="${esc(a.title)} 자세히 보기"><div class="thumb${a.img?" pic":""}">${a.img?`<img src="${IM[a.img]}" alt="" loading="lazy">`:`<span class="blob"></span><span class="big">${String(a.id).padStart(2,"0")}</span>`}<span class="cp">${esc(a.concept)}</span></div><div class="meta"><span>${esc(a.type)}</span>${a.site?'<span>·</span><span><i class="web"></i>웹 결과물</span>':""}</div><h3>${esc(a.title)}</h3><p>${esc(a.summary)}</p><div class="tags">${a.tags.map(esc).join(" · ")}</div></button>`;
